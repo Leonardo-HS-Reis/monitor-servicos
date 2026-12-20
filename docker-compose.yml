@@ -1,0 +1,8 @@
+services:
+  alvo-http:
+    image: python:3.12-alpine
+    container_name: monitor-alvo-8000
+    command: python -m http.server 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
