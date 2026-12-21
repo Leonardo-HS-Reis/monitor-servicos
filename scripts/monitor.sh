@@ -44,7 +44,7 @@ send_telegram() {
     return 0
   fi
 
-  curl -sS -o /dev/null --max-time "${TIMEOUT_SECONDS}" \
+  curl -4 -sS -o /dev/null --connect-timeout 10 --max-time 15 --retry 2 --retry-delay 1 \
     -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=${text}" || true
