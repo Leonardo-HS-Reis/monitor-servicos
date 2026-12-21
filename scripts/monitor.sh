@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+LOCK_FILE="/tmp/monitor-servicos.lock"
+exec 9>"${LOCK_FILE}"
+flock -n 9 || exit 0
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
